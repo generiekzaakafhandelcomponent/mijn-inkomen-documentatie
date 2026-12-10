@@ -69,6 +69,7 @@
 ## Beheer
 
 * [Configuratie](beheer/configuratie.md)
+* [Een bouwblok of case bijwerken](beheer/bouwblok-of-case-bijwerken.md)
 * [Lokaal draaien](beheer/lokaal-draaien.md)
 * [Een zaak starten](beheer/zaak-starten.md)
 
