@@ -1,12 +1,12 @@
 ---
 description: >-
-  Hoe je de configuratie van een bouwblok, case of globaal onderdeel aanpast, en
+  Hoe je de configuratie van een bouwblok, case of global item aanpast, en
   wanneer dat een nieuwe versie vraagt.
 ---
 
 # Een bouwblok of case bijwerken
 
-Deze pagina beschrijft hoe je de configuratiebestanden van een bouwblok, een case of een globaal onderdeel wijzigt en versioneert: processen, subprocessen, beslistabellen, formulieren, process-links, documentdefinities en de rest. Voor de mappenstructuur zelf, zie [Configuratie](configuratie.md).
+Deze pagina beschrijft hoe je de configuratiebestanden van een bouwblok, een case of een global item wijzigt en versioneert: processen, subprocessen, beslistabellen, formulieren, process-links, documentdefinities en de rest. Voor de mappenstructuur zelf, zie [Configuratie](configuratie.md).
 
 ## In het kort
 
@@ -19,25 +19,19 @@ Deze pagina beschrijft hoe je de configuratiebestanden van een bouwblok, een cas
 ```mermaid
 flowchart TD
     A{Is de laatste versie<br/>definitief?}
-    A -- "nee (concept)" --> B[Wijzig de bestanden<br/>in dat concept] --> K([Klaar])
-    A -- "ja (final)" --> C[Kopieer naar een nieuwe versie]
-    C --> D[Zet final op false<br/>en pas de versionTag aan]
+    A -- "nee (<code>#quot;final#quot;: false</code>)" --> B[Wijzig de bestanden<br/>in dat concept] --> K([Klaar])
+    A -- "ja (<code>#quot;final#quot;: true</code>)" --> C[Kopieer naar een nieuwe versie]
+    C --> D["Zet <code>#quot;final#quot;: false</code><br/>en pas de <code>versionTag</code> aan"]
     D --> E[Voer je wijzigingen door]
     E --> F{Bouwblok?}
-    F -- ja --> G[Draai het cascadescript]
+    F -- ja --> G["Draai <code>version-cascade-parents.py</code>"]
     F -- nee --> H
     G --> H[Review en test]
 ```
 
-## De vijf vaste regels
+## De vaste regels
 
-| # | Regel |
-| --: | --- |
-| 1 | **Wijzig nooit een definitieve versie.** Staat in de definitie `"final": true`, kopieer dan de map naar een nieuwe versie en wijzig de kopie. |
-| 2 | **Nieuwe versies blijven concept** (`"final": false`) tot de productierelease. Ze worden pas bij of na de MTP definitief gemaakt; het precieze moment is nog niet vastgesteld. |
-| 3 | **Eén conceptversie per release.** Staat er op `develop` al een concept van een case of bouwblok, zet je wijziging dan in dát concept. Maak geen nieuwe versie bovenop een concept; het cascadescript weigert dat ook. |
-| 4 | **Elke wijziging aan een bouwblok moet door naar alle bovenliggende bouwblokken en cases** die het gebruiken. Doe dat met `scripts/version-cascade-parents.py`, niet met de hand. |
-| 5 | **Globale onderdelen zijn niet geversioneerd.** Een wijziging is actief na de deployment. |
+<table data-header-hidden><thead><tr><th width="240"></th><th></th></tr></thead><tbody><tr><td><strong>Wijzig nooit een definitieve versie</strong></td><td>Staat in de definitie <code>"final": true</code>, kopieer dan de map naar een nieuwe versie en wijzig de kopie.</td></tr><tr><td><strong>Nieuwe versies blijven concept</strong></td><td>Ze houden <code>"final": false</code> tot de productierelease, en worden pas bij of na de MTP definitief gemaakt. Het precieze moment is nog niet vastgesteld.</td></tr><tr><td><strong>Eén conceptversie per release</strong></td><td>Staat er op <code>develop</code> al een concept van een case of bouwblok, zet je wijziging dan in dát concept. Maak geen nieuwe versie bovenop een concept; het cascadescript weigert dat ook.</td></tr><tr><td><strong>Bouwblokwijzigingen gaan door naar boven</strong></td><td>Elke wijziging aan een bouwblok moet door naar alle bovenliggende bouwblokken en cases die het gebruiken. Doe dat met <code>scripts/version-cascade-parents.py</code>, niet met de hand.</td></tr><tr><td><strong>Global items zijn niet geversioneerd</strong></td><td>Een wijziging is gelijk actief na de deployment.</td></tr></tbody></table>
 
 {% hint style="danger" %}
 **Definitieve versies zijn onveranderlijk.** Wijzig nooit een bestand in een versiemap met `"final": true`. Kopieer die naar een nieuwe conceptversie.
@@ -51,11 +45,14 @@ Versies volgen *semantic versioning*: `MAJOR.MINOR.PATCH`.
 De **versiemap** gebruikt streepjes (`1-1-0`), de **`versionTag`** in de definitie punten (`1.1.0`).
 {% endhint %}
 
-| Ophoging | Voorbeeld | Wanneer |
-| --- | --- | --- |
-| Patch | `1.0.0` → `1.0.1` | Gemeentespecifieke bugfixes. Tijdelijk: wordt vervangen door een minor-release zodra de fix in het referentieproject zit. |
-| Minor | `1.0.0` → `1.1.0` | Wijzigingen in bestaande configuratiebestanden (BPMN, DMN, formulieren, process-links …) zonder brekende wijzigingen. |
-| Major | `1.0.0` → `2.0.0` | Wijzigingen in het documentschema, en elke andere brekende wijziging. |
+* **Patch** (`1.0.0` → `1.0.1`)\
+  Gemeentespecifieke bugfixes. Tijdelijk: wordt vervangen door een minor-release zodra de fix in het referentieproject zit.
+
+* **Minor** (`1.0.0` → `1.1.0`)\
+  Wijzigingen in bestaande configuratiebestanden (BPMN, DMN, formulieren, process-links …) zonder brekende wijzigingen.
+
+* **Major** (`1.0.0` → `2.0.0`)\
+  Wijzigingen in het documentschema, en elke andere brekende wijziging.
 
 **Bovenliggende onderdelen volgen het onderliggende.** Het cascadescript geeft elke ouder die een nieuwe versie nodig heeft hetzelfde soort ophoging als jouw bouwblok: patch → patch, minor → minor, major → major.
 
@@ -130,10 +127,11 @@ Gebruik dit voor elke wijziging aan een proces, subproces, beslistabel, formulie
 
 Open de laatste versiemap van het bouwblok en bekijk `building-block/definition/<bouwblok>.building-block-definition.json`.
 
-| `final` | Wat te doen |
-| --- | --- |
-| `false` | Er is al een concept voor deze release, en dat is al doorgezet naar de bovenliggende onderdelen. Voer je wijziging in die map door en je bent klaar. Geen nieuwe versie, geen cascade. |
-| `true` | Ga door met stap 1. |
+* **`"final": false`**\
+  Er is al een concept voor deze release, en dat is al doorgezet naar de bovenliggende onderdelen. Voer je wijziging in die map door en je bent klaar. Geen nieuwe versie, geen cascade.
+
+* **`"final": true`**\
+  Ga door met stap 1.
 
 ### Stap 1: kopieer de laatste definitieve versie
 
@@ -263,10 +261,11 @@ Een case staat bovenaan de keten: niets verwijst naar een versie van een case. E
 
 Bekijk `case/definition/<case>.case-definition.json` in de laatste versiemap.
 
-| `final` | Wat te doen |
-| --- | --- |
-| `false` | Er is al een concept voor deze release, bijvoorbeeld doordat een bouwblokwijziging ernaar is doorgezet. Voer je wijziging in die map door en je bent klaar. |
-| `true` | Ga door met stap 1. |
+* **`"final": false`**\
+  Er is al een concept voor deze release, bijvoorbeeld doordat een bouwblokwijziging ernaar is doorgezet. Voer je wijziging in die map door en je bent klaar.
+
+* **`"final": true`**\
+  Ga door met stap 1.
 
 ### Stap 1: kopieer de laatste definitieve versie
 
@@ -288,9 +287,9 @@ In `<nieuwe-versie>/case/definition/<case>.case-definition.json`:
 
 Wijzig de bestanden alleen in de nieuwe versiemap. Controleer daarna met `git status` en `git diff`, en test zoals in [stap 5 van een bouwblok](#stap-5-review-en-test).
 
-## Globale onderdelen bijwerken
+## Global items bijwerken
 
-Globale onderdelen staan onder `config/global/`:
+Global items staan onder `config/global/`:
 
 | Onderdeel | Locatie |
 | --- | --- |
@@ -302,7 +301,7 @@ Globale onderdelen staan onder `config/global/`:
 In Mijn Inkomen staan er op dit moment alleen formulieren en process-links in `global/`.
 
 {% hint style="warning" %}
-Globale onderdelen zijn **niet geversioneerd**: er is geen versiemap en geen `final`-vlag, en een wijziging is direct actief na de deployment. Zorg dus dat een wijziging achterwaarts compatibel is, en test hem in alle cases die het onderdeel gebruiken.
+Global items zijn **niet geversioneerd**: er is geen versiemap en geen `final`-vlag, en een wijziging is direct actief na de deployment. Zorg dus dat een wijziging achterwaarts compatibel is, en test hem in alle cases die het onderdeel gebruiken.
 {% endhint %}
 
 ## Definitief maken (alleen bij MTP of productierelease)
