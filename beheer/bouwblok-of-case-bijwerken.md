@@ -19,19 +19,19 @@ Deze pagina beschrijft hoe je de configuratiebestanden van een bouwblok, een cas
 ```mermaid
 flowchart TD
     A{Is de laatste versie<br/>definitief?}
-    A -- "nee (<code>#quot;final#quot;: false</code>)" --> B[Wijzig de bestanden<br/>in dat concept] --> K([Klaar])
-    A -- "ja (<code>#quot;final#quot;: true</code>)" --> C[Kopieer naar een nieuwe versie]
-    C --> D["Zet <code>#quot;final#quot;: false</code><br/>en pas de <code>versionTag</code> aan"]
+    A -- "nee (concept)" --> B[Wijzig de bestanden<br/>in dat concept] --> K([Klaar])
+    A -- "ja (final)" --> C[Kopieer naar een nieuwe versie]
+    C --> D[Zet final op false<br/>en pas de versionTag aan]
     D --> E[Voer je wijzigingen door]
     E --> F{Bouwblok?}
-    F -- ja --> G["Draai <code>version-cascade-parents.py</code>"]
+    F -- ja --> G[Draai version-cascade-parents.py]
     F -- nee --> H
     G --> H[Review en test]
 ```
 
 ## De vaste regels
 
-<table data-header-hidden><thead><tr><th width="240"></th><th></th></tr></thead><tbody><tr><td><strong>Wijzig nooit een definitieve versie</strong></td><td>Staat in de definitie <code>"final": true</code>, kopieer dan de map naar een nieuwe versie en wijzig de kopie.</td></tr><tr><td><strong>Nieuwe versies blijven concept</strong></td><td>Ze houden <code>"final": false</code> tot de productierelease, en worden pas bij of na de MTP definitief gemaakt. Het precieze moment is nog niet vastgesteld.</td></tr><tr><td><strong>Eén conceptversie per release</strong></td><td>Staat er op <code>develop</code> al een concept van een case of bouwblok, zet je wijziging dan in dát concept. Maak geen nieuwe versie bovenop een concept; het cascadescript weigert dat ook.</td></tr><tr><td><strong>Bouwblokwijzigingen gaan door naar boven</strong></td><td>Elke wijziging aan een bouwblok moet door naar alle bovenliggende bouwblokken en cases die het gebruiken. Doe dat met <code>scripts/version-cascade-parents.py</code>, niet met de hand.</td></tr><tr><td><strong>Global items zijn niet geversioneerd</strong></td><td>Een wijziging is gelijk actief na de deployment.</td></tr></tbody></table>
+<table><thead><tr><th width="240">Regel</th><th>Toelichting</th></tr></thead><tbody><tr><td><strong>Wijzig nooit een definitieve versie</strong></td><td>Staat in de definitie <code>"final": true</code>, kopieer dan de map naar een nieuwe versie en wijzig de kopie.</td></tr><tr><td><strong>Nieuwe versies blijven concept</strong></td><td>Ze houden <code>"final": false</code> tot de productierelease, en worden pas bij of na de MTP definitief gemaakt. Het precieze moment is nog niet vastgesteld.</td></tr><tr><td><strong>Eén conceptversie per release</strong></td><td>Staat er op <code>develop</code> al een concept van een case of bouwblok, zet je wijziging dan in dát concept. Maak geen nieuwe versie bovenop een concept; het cascadescript weigert dat ook.</td></tr><tr><td><strong>Bouwblokwijzigingen gaan door naar boven</strong></td><td>Elke wijziging aan een bouwblok moet door naar alle bovenliggende bouwblokken en cases die het gebruiken. Doe dat met <code>scripts/version-cascade-parents.py</code>, niet met de hand.</td></tr><tr><td><strong>Global items zijn niet geversioneerd</strong></td><td>Een wijziging is gelijk actief na de deployment.</td></tr></tbody></table>
 
 {% hint style="danger" %}
 **Definitieve versies zijn onveranderlijk.** Wijzig nooit een bestand in een versiemap met `"final": true`. Kopieer die naar een nieuwe conceptversie.
@@ -45,14 +45,7 @@ Versies volgen *semantic versioning*: `MAJOR.MINOR.PATCH`.
 De **versiemap** gebruikt streepjes (`1-1-0`), de **`versionTag`** in de definitie punten (`1.1.0`).
 {% endhint %}
 
-* **Patch** (`1.0.0` → `1.0.1`)\
-  Gemeentespecifieke bugfixes. Tijdelijk: wordt vervangen door een minor-release zodra de fix in het referentieproject zit.
-
-* **Minor** (`1.0.0` → `1.1.0`)\
-  Wijzigingen in bestaande configuratiebestanden (BPMN, DMN, formulieren, process-links …) zonder brekende wijzigingen.
-
-* **Major** (`1.0.0` → `2.0.0`)\
-  Wijzigingen in het documentschema, en elke andere brekende wijziging.
+<table><thead><tr><th width="110">Versie</th><th width="190">Voorbeeld</th><th>Wanneer</th></tr></thead><tbody><tr><td>Patch</td><td><code>1.0.0</code> → <code>1.0.1</code></td><td>Gemeentespecifieke bugfixes. Tijdelijk: wordt vervangen door een minor-release zodra de fix in het referentieproject zit.</td></tr><tr><td>Minor</td><td><code>1.0.0</code> → <code>1.1.0</code></td><td>Wijzigingen in bestaande configuratiebestanden (BPMN, DMN, formulieren, process-links …) zonder brekende wijzigingen.</td></tr><tr><td>Major</td><td><code>1.0.0</code> → <code>2.0.0</code></td><td>Wijzigingen in het documentschema, en elke andere brekende wijziging.</td></tr></tbody></table>
 
 **Bovenliggende onderdelen volgen het onderliggende.** Het cascadescript geeft elke ouder die een nieuwe versie nodig heeft hetzelfde soort ophoging als jouw bouwblok: patch → patch, minor → minor, major → major.
 
@@ -106,17 +99,19 @@ Een wijziging in `bs-211-vaststelling-persoon` leidt tot nieuwe versies van alle
 
 ```
 config/building-block/<bouwblok>/<x-y-z>/
-├── bpmn/                     processen en subprocessen
-├── dmn/                      beslistabellen
-├── form/                     formulieren
-├── form-flow/                formulierstromen (optioneel)
-├── process-link/             process-links
-├── document/definition/      documentschema
-└── building-block/definition/<bouwblok>.building-block-definition.json   ← versionTag + final
+├── bpmn/                  processen en subprocessen
+├── dmn/                   beslistabellen
+├── form/                  formulieren
+├── form-flow/             formulierstromen (optioneel)
+├── process-link/          process-links
+├── document/definition/   documentschema
+└── building-block/definition/
+      <bouwblok>.building-block-definition.json   ← versionTag + final
 
 config/case/<case>/<x-y-z>/
 ├── bpmn/ dmn/ form/ process-link/ document/ template/ zgw/ ...
-└── case/definition/<case>.case-definition.json                          ← versionTag + final
+└── case/definition/
+      <case>.case-definition.json                 ← versionTag + final
 ```
 
 ## Een bouwblok bijwerken
@@ -176,7 +171,8 @@ python3 scripts/version-cascade-parents.py <bouwblok>
 Kloppen de standaardwaarden niet, geef dan de versies expliciet mee:
 
 ```bash
-python3 scripts/version-cascade-parents.py <bouwblok> [nieuwe-versie] [--from <oude-versie>]
+python3 scripts/version-cascade-parents.py <bouwblok> \
+    [nieuwe-versie] [--from <oude-versie>]
 # nieuwe-versie  standaard de laatste versiemap
 # --from         standaard de versie vóór nieuwe-versie
 ```
@@ -197,40 +193,33 @@ Wat het script doet:
 
 #### Voorbeeld: `bs-211-vaststelling-persoon` van 1.0.0 naar 1.1.0
 
-Uitgaande van definitieve 1.0.0-versies overal:
+Uitgaande van definitieve 1.0.0-versies overal. Onder elk onderdeel staat het proces waarin de verwijzing verandert; het script werkt zowel de `.bpmn` in `bpmn/` bij als de bijbehorende `.process-link.json` in `process-link/`.
 
 ```
-bs-211-vaststelling-persoon                1-0-0 → 1-1-0   (jij: kopiëren, concept, wijzigen)
+bs-211-vaststelling-persoon                     1-0-0 → 1-1-0   jij
 │
-├── uitvoeren-business-services (BB)       1-0-0 → 1-1-0   (script: kopiëren, concept)
-│   ├── bpmn/business-service-bouwblok/bsb-211-vaststelling-persoon-aanvrager.bpmn
-│   ├── bpmn/business-service-bouwblok/bsb-211-vaststelling-persoon-partner.bpmn
-│   │     calledElementVersionTag: BB:bs-211-vaststelling-persoon:1.0.0 → 1.1.0
-│   ├── process-link/business-service-bouwblok/bsb-211-vaststelling-persoon-aanvrager.process-link.json
-│   └── process-link/business-service-bouwblok/bsb-211-vaststelling-persoon-partner.process-link.json
-│         buildingBlockDefinitionVersionTag: 1.0.0 → 1.1.0
+├── uitvoeren-business-services (BB)            1-0-0 → 1-1-0   script
+│   │ bsb-211-vaststelling-persoon-{aanvrager,partner}
+│   │   BB:bs-211-vaststelling-persoon:1.0.0 → 1.1.0
 │   │
-│   ├── aanvraag-algemene-bijstand-dcm (case)   1-0-0 → 1-1-0   (script: kopiëren, concept)
-│   │     bpmn/ab-afhandelen-aanvraag-dcm.bpmn
-│   │       calledElementVersionTag: BB:uitvoeren-business-services:1.0.0 → 1.1.0
-│   │     process-link/ab-afhandelen-aanvraag-dcm.process-link.json
-│   │       buildingBlockDefinitionVersionTag: 1.0.0 → 1.1.0
+│   ├── aanvraag-algemene-bijstand-dcm (case)   1-0-0 → 1-1-0   script
+│   │     ab-afhandelen-aanvraag-dcm
+│   │       BB:uitvoeren-business-services:1.0.0 → 1.1.0
 │   │
-│   └── aanvraag-ioaw-uitkering-dcm (case)      1-0-0 → 1-1-0   (script: kopiëren, concept)
-│         bpmn/ioaw-afhandelen-aanvraag-dcm.bpmn
-│         process-link/ioaw-afhandelen-aanvraag-dcm.process-link.json
-│           (dezelfde verwijzingen als hierboven)
+│   └── aanvraag-ioaw-uitkering-dcm (case)      1-0-0 → 1-1-0   script
+│         ioaw-afhandelen-aanvraag-dcm
+│           BB:uitvoeren-business-services:1.0.0 → 1.1.0
 │
-├── basisafhandelproces (case)             1-0-0 → 1-1-0   (script: kopiëren, concept)
-│     bpmn/basisafhandelproces-bsb-211-vaststelling-persoon-{aanvrager,partner}.bpmn
-│     process-link/basisafhandelproces-bsb-211-vaststelling-persoon-{aanvrager,partner}.process-link.json
-│       verwijzingen naar bs-211-vaststelling-persoon: 1.0.0 → 1.1.0
+├── basisafhandelproces (case)                  1-0-0 → 1-1-0   script
+│     basisafhandelproces-bsb-211-vaststelling-persoon-{aanvrager,partner}
+│       BB:bs-211-vaststelling-persoon:1.0.0 → 1.1.0
 │
-└── bijzondere-bijstand (case)             1-0-0 → 1-1-0   (script: kopiëren, concept)
-      bpmn/bijzondere-bijstand-bsb-211-vaststelling-persoon-{aanvrager,partner}.bpmn
-      process-link/bijzondere-bijstand-bsb-211-vaststelling-persoon-{aanvrager,partner}.process-link.json
-        verwijzingen naar bs-211-vaststelling-persoon: 1.0.0 → 1.1.0
+└── bijzondere-bijstand (case)                  1-0-0 → 1-1-0   script
+      bijzondere-bijstand-bsb-211-vaststelling-persoon-{aanvrager,partner}
+        BB:bs-211-vaststelling-persoon:1.0.0 → 1.1.0
 ```
+
+*jij*: zelf kopiëren, concept maken en wijzigen. *script*: door het cascadescript gekopieerd als concept, met bijgewerkte verwijzingen.
 
 {% hint style="info" %}
 **Toch met de hand?** Volg dezelfde boom: kopieer voor elk bovenliggend onderdeel de laatste definitieve versie naar een nieuw concept, werk zowel de `calledElementVersionTag` in de BPMN als de `buildingBlockDefinitionVersionTag` in de process-link bij, en herhaal dat voor de ouders daarvan.
