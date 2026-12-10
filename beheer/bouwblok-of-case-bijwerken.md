@@ -45,14 +45,7 @@ Versies volgen *semantic versioning*: `MAJOR.MINOR.PATCH`.
 De **versiemap** gebruikt streepjes (`1-1-0`), de **`versionTag`** in de definitie punten (`1.1.0`).
 {% endhint %}
 
-* **Patch** (`1.0.0` → `1.0.1`)\
-  Gemeentespecifieke bugfixes. Tijdelijk: wordt vervangen door een minor-release zodra de fix in het referentieproject zit.
-
-* **Minor** (`1.0.0` → `1.1.0`)\
-  Wijzigingen in bestaande configuratiebestanden (BPMN, DMN, formulieren, process-links …) zonder brekende wijzigingen.
-
-* **Major** (`1.0.0` → `2.0.0`)\
-  Wijzigingen in het documentschema, en elke andere brekende wijziging.
+<table><thead><tr><th width="110">Versie</th><th width="190">Voorbeeld</th><th>Wanneer</th></tr></thead><tbody><tr><td>Patch</td><td><code>1.0.0</code> → <code>1.0.1</code></td><td>Gemeentespecifieke bugfixes. Tijdelijk: wordt vervangen door een minor-release zodra de fix in het referentieproject zit.</td></tr><tr><td>Minor</td><td><code>1.0.0</code> → <code>1.1.0</code></td><td>Wijzigingen in bestaande configuratiebestanden (BPMN, DMN, formulieren, process-links …) zonder brekende wijzigingen.</td></tr><tr><td>Major</td><td><code>1.0.0</code> → <code>2.0.0</code></td><td>Wijzigingen in het documentschema, en elke andere brekende wijziging.</td></tr></tbody></table>
 
 **Bovenliggende onderdelen volgen het onderliggende.** Het cascadescript geeft elke ouder die een nieuwe versie nodig heeft hetzelfde soort ophoging als jouw bouwblok: patch → patch, minor → minor, major → major.
 
