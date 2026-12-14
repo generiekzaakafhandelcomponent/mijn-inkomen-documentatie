@@ -18,6 +18,7 @@ import glob
 import xml.etree.ElementTree as ET
 
 B = "{http://www.omg.org/spec/BPMN/20100524/MODEL}"
+DMN = "{https://www.omg.org/spec/DMN/20191111/MODEL/}"
 
 DOCS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UIT = os.path.join(DOCS, "functionaliteit", "business-services")
@@ -67,6 +68,40 @@ def actuele_bpmn(basis_config):
                 continue
         uit.append(f)
     return sorted(uit)
+
+# De beslissing met de bijstandsnormen per periode. Elk bouwblok dat een
+# DMN met deze beslissing bevat, krijgt de bedragen als tabel op zijn pagina.
+NORMTABEL = "bs-219-bijstandsnorm-bedragen"
+
+# Leesbare omschrijving per normcode (de uitvoernaam in de beslistabel).
+# M = 21 tot AOW-leeftijd, J = 18 tot 21, O = AOW-leeftijd, K = met kind,
+# I = in een inrichting. Ontbreekt een code, dan valt de pagina terug op het
+# label uit de beslistabel.
+NORM_CODES = {
+    "M": "Alleenstaand, 21 tot AOW",
+    "MK": "Alleenstaande ouder, 21 tot AOW",
+    "MM": "Met partner, beiden 21 tot AOW",
+    "MMK": "Met partner en kind, beiden 21 tot AOW",
+    "MO": "Met partner, aanvrager 21 tot AOW, partner AOW",
+    "MOK": "Met partner en kind, aanvrager 21 tot AOW, partner AOW",
+    "MJ": "Met partner, aanvrager 21 tot AOW, partner 18–20",
+    "MJK": "Met partner en kind, aanvrager 21 tot AOW, partner 18–20",
+    "J": "Alleenstaand, 18–20",
+    "JK": "Alleenstaande ouder, 18–20",
+    "JJ": "Met partner, beiden 18–20",
+    "JJK": "Met partner en kind, beiden 18–20",
+    "JO": "Met partner, aanvrager 18–20, partner AOW",
+    "JOK": "Met partner en kind, aanvrager 18–20, partner AOW",
+    "O": "Alleenstaand, AOW",
+    "OK": "Alleenstaande ouder, AOW",
+    "OO": "Met partner, beiden AOW",
+    "OOK": "Met partner en kind, beiden AOW",
+    "I": "In een inrichting",
+    "II": "Met partner, beiden in een inrichting",
+}
+
+MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun",
+           "jul", "aug", "sep", "okt", "nov", "dec"]
 
 TYPE_NL = {
     "userTask": "Gebruikerstaak",
@@ -158,6 +193,9 @@ def lees_bouwblok(map_pad):
         os.path.basename(f).replace(".dmn", "")
         for f in glob.glob(f"{versie_map}/dmn/*.dmn"))
     data["schema"] = bool(glob.glob(f"{versie_map}/document/definition/*.json"))
+    data["normtabel"] = None
+    for f in sorted(glob.glob(f"{versie_map}/dmn/*.dmn")):
+        data["normtabel"] = data["normtabel"] or lees_normtabel(f)
 
     for bpmn in sorted(glob.glob(f"{versie_map}/bpmn/*.bpmn")):
         try:
@@ -189,6 +227,95 @@ def lees_bouwblok(map_pad):
                     stap["roept"] = el.get("calledElement")
                 data["stappen"].append(stap)
     return data
+
+
+def _datum(iso):
+    j, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MAANDEN[m - 1]} {j}"
+
+
+def _bedrag(txt):
+    """'1448.05' → '€ 1.448,05'; leeg → '—'."""
+    if not txt:
+        return "—"
+    try:
+        getal = float(txt)
+    except ValueError:
+        return f"`{txt}`"
+    s = f"{getal:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"€ {s}"
+
+
+def lees_normtabel(dmn_pad):
+    """Leest de bijstandsnormen uit een DMN, of None als die er niet in staat.
+
+    Levert {"codes": [(code, label)], "periodes": [(kop, {code: bedrag})]}.
+    De periode komt uit de datumvoorwaarde op `peildatum`, bijv.
+    date("2026-07-01") <= date(peildatum) and date(peildatum) < date("2027-01-01").
+    """
+    try:
+        root = ET.parse(dmn_pad).getroot()
+    except ET.ParseError:
+        return None
+    for dec in root.iter(DMN + "decision"):
+        if dec.get("id") != NORMTABEL:
+            continue
+        tabel = dec.find(DMN + "decisionTable")
+        uitvoer = tabel.findall(DMN + "output")
+        codes = [(o.get("name"), (o.get("label") or o.get("name")).strip())
+                 for o in uitvoer]
+        periodes = []
+        for regel in tabel.findall(DMN + "rule"):
+            voorwaarde = tekst(regel.find(DMN + "inputEntry/" + DMN + "text"))
+            vanaf = re.search(r'date\("([\d-]+)"\)\s*<=\s*date\(peildatum\)', voorwaarde)
+            tot = re.search(r'date\(peildatum\)\s*<\s*date\("([\d-]+)"\)', voorwaarde)
+            if vanaf:
+                kop = f"Vanaf {_datum(vanaf.group(1))}"
+            elif tot:
+                kop = f"Vóór {_datum(tot.group(1))}"
+            else:
+                kop = f"`{voorwaarde}`"
+            waarden = [tekst(e.find(DMN + "text")) for e in regel.findall(DMN + "outputEntry")]
+            periodes.append((kop, vanaf.group(1) if vanaf else "",
+                             {c: w for (c, _l), w in zip(codes, waarden)}))
+        return {"codes": codes, "periodes": periodes,
+                "bestand": os.path.basename(dmn_pad).replace(".dmn", ""),
+                "beslissing": (dec.get("name") or NORMTABEL).strip()}
+    return None
+
+
+def schrijf_normtabel(n):
+    """Markdown voor de normentabel: situaties als rijen, periodes als kolommen,
+    de nieuwste periode links. Periodes waarin alles nul is gaan in een voetnoot."""
+    r = []
+    nul = [p for p in n["periodes"]
+           if all((w or "0").strip() in ("0", "0.0", "0.00") for w in p[2].values())]
+    toon = sorted((p for p in n["periodes"] if p not in nul),
+                  key=lambda p: p[1], reverse=True)
+    r.append("## Normbedragen")
+    r.append("")
+    r.append(f"De beslissing *{n['beslissing']}* in beslistabel `{n['bestand']}` "
+             "kiest de periode op de peildatum en "
+             "geeft per leefsituatie het maandbedrag. De nieuwste periode staat "
+             "links; de laatste regel in de tabel heeft geen einddatum en geldt "
+             "tot de volgende indexering.")
+    r.append("")
+    r.append("<table><thead><tr><th>Situatie</th><th>Code</th>" +
+             "".join(f"<th>{p[0]}</th>" for p in toon) + "</tr></thead><tbody>")
+    for code, label in n["codes"]:
+        omschrijving = NORM_CODES.get(code) or label.replace("&", "&amp;").replace("<", "&lt;")
+        cellen = "".join(f"<td>{_bedrag(p[2].get(code, ''))}</td>" for p in toon)
+        r.append(f"<tr><td>{omschrijving}</td><td><code>{code}</code></td>{cellen}</tr>")
+    r.append("</tbody></table>")
+    r.append("")
+    if nul:
+        r.append(" ".join(f"{p[0]}: alle bedragen nul." for p in nul))
+        r.append("")
+    r.append("Gegenereerd uit de beslistabel in dit bouwblok. Hoe je een nieuwe "
+             "periode toevoegt staat bij "
+             "[Normbedragen indexeren](../../beheer/configuratie.md#veelvoorkomende-wijzigingen).")
+    r.append("")
+    return r
 
 
 def _lees_annotatie(txt, data):
@@ -289,6 +416,9 @@ def schrijf_pagina(d):
                 naam += f" → `{s['roept']}`"
             r.append(f"| {s['type']} | {naam} |")
         r.append("")
+
+    if d.get("normtabel"):
+        r += schrijf_normtabel(d["normtabel"])
 
     onderdelen = []
     if d["formulieren"]:

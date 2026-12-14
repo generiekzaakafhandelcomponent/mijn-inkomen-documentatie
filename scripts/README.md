@@ -92,6 +92,13 @@ technische id. Die namen staan in `PROCES_NAMEN` boven in het script; vul
 die tabel aan als er een zaakproces bij komt, anders valt de pagina terug
 op het id.
 
+Bevat een bouwblok de beslissing `bs-219-bijstandsnorm-bedragen`, dan komt
+er een sectie **Normbedragen** op de pagina: de bedragen per periode, gelezen
+uit de beslistabel van dat bouwblok. De omschrijving per normcode (`M`, `MK`,
+`JJ`, …) staat in `NORM_CODES`; een onbekende code valt terug op het label uit
+de beslistabel. Periodes waarin alle bedragen nul zijn, staan in een voetnoot
+in plaats van in de tabel.
+
 Het script werkt ook `SUMMARY.md` bij: de pagina's komen genest onder
 *Business services* te staan. Dat is nodig, want **GitBook publiceert
 alleen wat in SUMMARY.md staat** — een pagina die er niet in staat wordt
