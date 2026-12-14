@@ -31,7 +31,42 @@ PROCES_NAMEN = {
     "ab-afhandelen-aanvraag-dcm": "Algemene bijstand aanvraag",
     "ioaw-afhandelen-aanvraag-dcm": "IOAW aanvraag",
     "basisafhandelproces-afhandelen-aanvraag": "Basisafhandelproces",
+    "bijzondere-bijstand-afhandelen-aanvraag": "Bijzondere bijstand aanvraag",
 }
+
+VERSIE = re.compile(r"^\d+(-\d+)*$")
+
+
+def versie_sleutel(naam):
+    return tuple(int(x) for x in naam.split("-"))
+
+
+def hoogste_versie(map_pad):
+    """De map van de hoogste versie, bijv. <blok>/1-1-0 naast <blok>/1-0-0.
+
+    Een bouwblok of case kan meerdere versiemappen hebben. De documentatie
+    beschrijft alleen de nieuwste; oudere versies samenvoegen geeft dubbele
+    stappen en verouderde aanroepketens.
+    """
+    versies = [v for v in os.listdir(map_pad)
+               if VERSIE.match(v) and os.path.isdir(os.path.join(map_pad, v))]
+    if not versies:
+        return None
+    return os.path.join(map_pad, max(versies, key=versie_sleutel))
+
+
+def actuele_bpmn(basis_config):
+    """Alle BPMN-bestanden, per bouwblok of case alleen uit de hoogste versie."""
+    uit = []
+    for f in glob.glob(os.path.join(basis_config, "**", "*.bpmn"), recursive=True):
+        delen = os.path.relpath(f, basis_config).split(os.sep)
+        # <soort>/<naam>/<versie>/...
+        if len(delen) > 3 and VERSIE.match(delen[2]):
+            hoogste = hoogste_versie(os.path.join(basis_config, delen[0], delen[1]))
+            if os.path.basename(hoogste) != delen[2]:
+                continue
+        uit.append(f)
+    return sorted(uit)
 
 TYPE_NL = {
     "userTask": "Gebruikerstaak",
@@ -61,7 +96,7 @@ def bouw_aanroepindex(basis_config):
     ← het zaakproces van de regeling.
     """
     calls, namen = {}, {}
-    for f in glob.glob(os.path.join(basis_config, "**", "*.bpmn"), recursive=True):
+    for f in actuele_bpmn(basis_config):
         try:
             root = ET.parse(f).getroot()
         except ET.ParseError:
@@ -98,11 +133,12 @@ def tekst(el):
 def lees_bouwblok(map_pad):
     """Haalt naam, processtappen en in-/uitvoer uit één bouwblokmap."""
     key = os.path.basename(map_pad)
+    versie_map = hoogste_versie(map_pad) or map_pad
     data = {"key": key, "naam": key, "beschrijving": "", "stappen": [],
             "input": [], "output": [], "formulieren": [], "dmn": [],
             "schema": False, "formflow": [], "proces_ids": []}
 
-    defs = glob.glob(f"{map_pad}/*/building-block/definition/*.json")
+    defs = glob.glob(f"{versie_map}/building-block/definition/*.json")
     if defs:
         try:
             d = json.load(open(defs[0], encoding="utf-8"))
@@ -114,16 +150,16 @@ def lees_bouwblok(map_pad):
 
     data["formulieren"] = sorted(
         os.path.basename(f).replace(".form.json", "")
-        for f in glob.glob(f"{map_pad}/*/form/*.json"))
+        for f in glob.glob(f"{versie_map}/form/*.json"))
     data["formflow"] = sorted(
         os.path.basename(f).replace(".form-flow.json", "")
-        for f in glob.glob(f"{map_pad}/*/form-flow/*.json"))
+        for f in glob.glob(f"{versie_map}/form-flow/*.json"))
     data["dmn"] = sorted(
         os.path.basename(f).replace(".dmn", "")
-        for f in glob.glob(f"{map_pad}/*/dmn/*.dmn"))
-    data["schema"] = bool(glob.glob(f"{map_pad}/*/document/definition/*.json"))
+        for f in glob.glob(f"{versie_map}/dmn/*.dmn"))
+    data["schema"] = bool(glob.glob(f"{versie_map}/document/definition/*.json"))
 
-    for bpmn in sorted(glob.glob(f"{map_pad}/*/bpmn/*.bpmn")):
+    for bpmn in sorted(glob.glob(f"{versie_map}/bpmn/*.bpmn")):
         try:
             root = ET.parse(bpmn).getroot()
         except ET.ParseError:
