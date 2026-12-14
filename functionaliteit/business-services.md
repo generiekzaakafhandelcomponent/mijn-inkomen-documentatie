@@ -132,21 +132,10 @@ De norm wordt in twee stappen bepaald:
 1. **Het aantal rechthebbenden vaststellen.** Hoeveel volwassenen delen het huishouden? Dit bepaalt of de kostendelersnorm van toepassing is.
 2. **Het basisnormbedrag opzoeken.** Een beslistabel koppelt de leefsituatie aan het geldende bedrag.
 
-De beslistabel `bs-219-bepalen-basisnormbedrag` bevat de bijstandsnormen per peildatum, voor twintig combinaties van leeftijd, partnerschap en kinderen:
-
-| Situatie | Code | Vanaf 1 juli 2026 | Vanaf 1 januari 2027 |
-| --- | --- | --- | --- |
-| Alleenstaand, 21 tot AOW | `M` | € 1.419,46 | € 1.448,05 |
-| Samenwonend, beiden 21 tot AOW | `MM` | € 2.027,79 | € 2.068,63 |
-| Alleenstaand, AOW-leeftijd | `O` | € 1.587,34 | € 1.621,78 |
-| Samenwonend, beiden AOW | `OO` | € 2.176,10 | € 2.223,80 |
-| Alleenstaande jongere (18–20) | `J` | € 350,42 | € 357,46 |
-| Samenwonende jongeren (18–20) | `JJ` | € 700,84 | € 714,92 |
-| Aanvrager in inrichting | `I` | € 449,44 | € 458,47 |
-| Beiden in inrichting | `II` | € 699,11 | € 713,16 |
+De beslistabel `bs-219-bepalen-basisnormbedrag` bevat de bijstandsnormen per peildatum, voor twintig combinaties van leeftijd, partnerschap en kinderen. De bedragen per periode staan bij [BS 219 vaststelling norm](business-services/bs-219-vaststelling-norm.md#normbedragen); die tabel wordt uit de beslistabel gegenereerd.
 
 {% hint style="warning" %}
-**Deze bedragen worden halfjaarlijks geïndexeerd.** De tabel bevat regels per periode: 1 juli 2024, 1 januari 2025, 1 juli 2025, 1 januari 2026, 1 juli 2026 en 1 januari 2027. De laatste regel heeft geen einddatum en geldt dus tot de volgende indexering. Voor peildata vóór 1 juli 2024 geeft de tabel nul terug.
+**Deze bedragen worden halfjaarlijks geïndexeerd.** De beslistabel heeft een regel per periode. De laatste regel heeft geen einddatum en geldt dus tot de volgende indexering.
 
 Bij een indexering moet je de beslistabel `bs-219-bepalen-basisnormbedrag` op **drie plaatsen** bijwerken: in de bouwblokken `bs-219-vaststelling-norm` en `bs-219-bepalen-individueel-kostendelersnormbedrag`, en in de case `beslistabel-verificatie`. Zie [Normbedragen indexeren](../beheer/configuratie.md#veelvoorkomende-wijzigingen).
 {% endhint %}
