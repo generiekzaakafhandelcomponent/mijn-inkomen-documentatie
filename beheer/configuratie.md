@@ -150,9 +150,19 @@ Codekwaliteit wordt bewaakt met **ktlint** en **Spotless**. Afhankelijkheden wor
 
 {% tabs %}
 {% tab title="Normbedragen indexeren" %}
-De bijstandsnormen worden halfjaarlijks aangepast. Voeg een regel toe aan de beslistabel de beslistabel `bs-219-bepalen-basisnormbedrag` in het bouwblok `bs-219-vaststelling-norm` met het nieuwe datumbereik en de twintig bedragen.
+De bijstandsnormen worden halfjaarlijks aangepast. Voeg een regel toe aan de beslistabel `bs-219-bepalen-basisnormbedrag` met het nieuwe datumbereik en de twintig bedragen.
 
-Let op dat het datumbereik van de vórige regel aansluit, zodat er geen gat ontstaat.
+Die beslistabel staat in **drie kopieën**, die gelijk moeten blijven:
+
+* bouwblok `bs-219-vaststelling-norm`
+* bouwblok `bs-219-bepalen-individueel-kostendelersnormbedrag`
+* case `beslistabel-verificatie`
+
+Werk je er één niet bij, dan rekent dat onderdeel met de oude norm.
+
+De laatste regel heeft alleen een begindatum, zoals `date("2027-01-01") <= date(peildatum)`. Geef de vórige laatste regel daarom een einddatum die precies op de nieuwe begindatum aansluit, zodat er geen gat of overlap ontstaat. De hit policy is **FIRST**: bij overlap wint de bovenste regel, dus dan geldt stilletjes het oude bedrag.
+
+Een bouwblok dat als definitief (`final`) is gemarkeerd, pas je niet in de bestaande versiemap aan. Zie [Een bouwblok of case bijwerken](bouwblok-of-case-bijwerken.md).
 {% endtab %}
 
 {% tab title="Informatieverzoek-item toevoegen" %}

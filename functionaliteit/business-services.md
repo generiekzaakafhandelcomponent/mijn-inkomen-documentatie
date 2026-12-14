@@ -134,19 +134,21 @@ De norm wordt in twee stappen bepaald:
 
 De beslistabel `bs-219-bepalen-basisnormbedrag` bevat de bijstandsnormen per peildatum, voor twintig combinaties van leeftijd, partnerschap en kinderen:
 
-| Situatie | Code | 2026-01-01 |
-| --- | --- | --- |
-| Alleenstaand, 21 tot AOW | `M` | € 1.401,50 |
-| Samenwonend, beiden 21 tot AOW | `MM` | € 2.002,13 |
-| Alleenstaand, AOW-leeftijd | — | € 1.564,69 |
-| Samenwonend, beiden AOW | — | € 2.144,16 |
-| Alleenstaande jongere (18–20) | `J` | € 345,99 |
-| Samenwonende jongeren (18–20) | `JJ` | € 691,98 |
-| Aanvrager in inrichting | `I` | € 443,76 |
-| Beiden in inrichting | `II` | € 690,27 |
+| Situatie | Code | Vanaf 1 juli 2026 | Vanaf 1 januari 2027 |
+| --- | --- | --- | --- |
+| Alleenstaand, 21 tot AOW | `M` | € 1.419,46 | € 1.448,05 |
+| Samenwonend, beiden 21 tot AOW | `MM` | € 2.027,79 | € 2.068,63 |
+| Alleenstaand, AOW-leeftijd | `O` | € 1.587,34 | € 1.621,78 |
+| Samenwonend, beiden AOW | `OO` | € 2.176,10 | € 2.223,80 |
+| Alleenstaande jongere (18–20) | `J` | € 350,42 | € 357,46 |
+| Samenwonende jongeren (18–20) | `JJ` | € 700,84 | € 714,92 |
+| Aanvrager in inrichting | `I` | € 449,44 | € 458,47 |
+| Beiden in inrichting | `II` | € 699,11 | € 713,16 |
 
 {% hint style="warning" %}
-**Deze bedragen worden halfjaarlijks geïndexeerd.** De tabel bevat regels per periode (1 juli 2024, 1 januari 2025, 1 juli 2025, 1 januari 2026). Bij elke indexering moet er een regel bij in de beslistabel `bs-219-bepalen-basisnormbedrag`, in het bouwblok `bs-219-vaststelling-norm`. Voor peildata vóór 1 juli 2024 geeft de tabel nul terug.
+**Deze bedragen worden halfjaarlijks geïndexeerd.** De tabel bevat regels per periode: 1 juli 2024, 1 januari 2025, 1 juli 2025, 1 januari 2026, 1 juli 2026 en 1 januari 2027. De laatste regel heeft geen einddatum en geldt dus tot de volgende indexering. Voor peildata vóór 1 juli 2024 geeft de tabel nul terug.
+
+Bij een indexering moet je de beslistabel `bs-219-bepalen-basisnormbedrag` op **drie plaatsen** bijwerken: in de bouwblokken `bs-219-vaststelling-norm` en `bs-219-bepalen-individueel-kostendelersnormbedrag`, en in de case `beslistabel-verificatie`. Zie [Normbedragen indexeren](../beheer/configuratie.md#veelvoorkomende-wijzigingen).
 {% endhint %}
 
 ### BS 216 — Vaststelling relaties
