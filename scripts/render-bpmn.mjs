@@ -63,6 +63,16 @@ function metAchtergrond(svg) {
   );
 }
 
+/** Vervangt de willekeurige marker-id's van bpmn-js door volgnummers.
+ *  Anders verandert elke SVG bij elke render, ook als het model gelijk bleef. */
+function vasteIds(svg) {
+  const map = new Map();
+  return svg.replace(/marker-[a-z0-9]+/g, (id) => {
+    if (!map.has(id)) map.set(id, `marker-${map.size + 1}`);
+    return map.get(id);
+  });
+}
+
 fs.mkdirSync(UIT, { recursive: true });
 
 const blokken = fs.readdirSync(BACKEND).filter((d) => d.startsWith('bs-')).sort();
@@ -75,10 +85,23 @@ let ok = 0;
 const overgeslagen = [];
 
 for (const blok of blokken) {
+  // Alleen de hoogste versie (1-1-0 wint van 1-0-0). readdir geeft geen
+  // gegarandeerde volgorde, dus sorteer numeriek.
+  const versies = fs
+    .readdirSync(path.join(BACKEND, blok))
+    .filter((v) => /^\d+(-\d+)*$/.test(v))
+    .sort((a, b) => {
+      const x = a.split('-').map(Number);
+      const y = b.split('-').map(Number);
+      for (let i = 0; i < Math.max(x.length, y.length); i++) {
+        if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0);
+      }
+      return 0;
+    });
   let bpmn = null;
-  for (const versie of fs.readdirSync(path.join(BACKEND, blok))) {
-    const dir = path.join(BACKEND, blok, versie, 'bpmn');
-    if (!fs.existsSync(dir)) continue;
+  const hoogste = versies.at(-1);
+  const dir = hoogste && path.join(BACKEND, blok, hoogste, 'bpmn');
+  if (dir && fs.existsSync(dir)) {
     const f = fs.readdirSync(dir).find((x) => x.endsWith('.bpmn'));
     if (f) bpmn = path.join(dir, f);
   }
@@ -89,7 +112,7 @@ for (const blok of blokken) {
   try {
     const xml = fs.readFileSync(bpmn, 'utf8');
     const svg = await page.evaluate((x) => window.renderBpmn(x), xml);
-    fs.writeFileSync(path.join(UIT, `${blok}.svg`), metAchtergrond(svg));
+    fs.writeFileSync(path.join(UIT, `${blok}.svg`), metAchtergrond(vasteIds(svg)));
     ok++;
     console.log(`  ✓ ${blok} (${Math.round(svg.length / 1024)} kB)`);
   } catch (e) {

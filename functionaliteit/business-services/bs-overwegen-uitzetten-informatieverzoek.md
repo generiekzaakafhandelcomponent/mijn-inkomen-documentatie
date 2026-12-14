@@ -38,17 +38,15 @@ Gegenereerd uit het BPMN-model. Open de afbeelding apart om in te zoomen.
 | Systeemstap | Ophalen Informatieverzoek items |
 | Keuze | Document afgewezen |
 | Gebruikerstaak | Bepalen op te vragen items |
-| Systeemstap | Genereer informatie-verzoek |
-| Systeemstap | Opslaan informatie-verzoek in documenten api |
+| Aanroep | Ophalen actueel verzendadres → `bs-ophalen-verzendadres` |
 | Gebruikerstaak | Controleren document |
-| Systeemstap | Linken document aan de zaak |
 | Keuze | Document goedgekeurd? |
+| Aanroep | Genereer document - informatieverzoekbrief → `alo-genereer-document` |
 | Systeemstap | Verwijderen gegenereerd document |
 | dataStoreReference | Documenten API |
 | Aanroep | Informeren betrokkenen met brief → `generic-informeren-betrokkenen-met-brief` |
 | Einde | Op te vragen items bepaald |
 | Einde | Informatieverzoek niet uitzetten |
-| Aanroep | Ophalen actueel verzendadres → `bs-ophalen-verzendadres` |
 
 ## Onderdelen
 

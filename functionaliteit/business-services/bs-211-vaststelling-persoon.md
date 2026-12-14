@@ -53,13 +53,15 @@ Bouwblok `bs-211-vaststelling-persoon`.
 
 | | |
 | --- | --- |
-| **Direct aangeroepen door** | `basisafhandelproces-bsb-211-vaststelling-persoon-aanvrager`, `basisafhandelproces-bsb-211-vaststelling-persoon-partner`, `bsb-211-vaststelling-persoon-aanvrager`, `bsb-211-vaststelling-persoon-partner` |
-| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, IOAW aanvraag |
+| **Direct aangeroepen door** | `basisafhandelproces-bsb-211-vaststelling-persoon-aanvrager`, `basisafhandelproces-bsb-211-vaststelling-persoon-partner`, `bijzondere-bijstand-bsb-211-vaststelling-persoon-aanvrager`, `bijzondere-bijstand-bsb-211-vaststelling-persoon-partner`, `bsb-211-vaststelling-persoon-aanvrager`, `bsb-211-vaststelling-persoon-partner` |
+| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, Bijzondere bijstand aanvraag, IOAW aanvraag |
 
 De volledige keten, met de technische procesnamen:
 
 * `bs-211-vaststelling-persoon` ← `basisafhandelproces-bsb-211-vaststelling-persoon-aanvrager` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
 * `bs-211-vaststelling-persoon` ← `basisafhandelproces-bsb-211-vaststelling-persoon-partner` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-211-vaststelling-persoon` ← `bijzondere-bijstand-bsb-211-vaststelling-persoon-aanvrager` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
+* `bs-211-vaststelling-persoon` ← `bijzondere-bijstand-bsb-211-vaststelling-persoon-partner` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-211-vaststelling-persoon` ← `bsb-211-vaststelling-persoon-aanvrager` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-211-vaststelling-persoon` ← `bsb-211-vaststelling-persoon-aanvrager` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
 * `bs-211-vaststelling-persoon` ← `bsb-211-vaststelling-persoon-partner` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`

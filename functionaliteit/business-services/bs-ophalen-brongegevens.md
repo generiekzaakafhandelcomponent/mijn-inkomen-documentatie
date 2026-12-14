@@ -17,11 +17,13 @@ Bouwblok `bs-ophalen-brongegevens`.
 
 | | |
 | --- | --- |
-| **Direct aangeroepen door** | `bsb-ophalen-brongegevens-aanvrager`, `bsb-ophalen-brongegevens-partner` |
-| **Binnen zaakproces** | Algemene bijstand aanvraag, IOAW aanvraag |
+| **Direct aangeroepen door** | `bijzondere-bijstand-bsb-ophalen-brongegevens-aanvrager`, `bijzondere-bijstand-bsb-ophalen-brongegevens-partner`, `bsb-ophalen-brongegevens-aanvrager`, `bsb-ophalen-brongegevens-partner` |
+| **Binnen zaakproces** | Algemene bijstand aanvraag, Bijzondere bijstand aanvraag, IOAW aanvraag |
 
 De volledige keten, met de technische procesnamen:
 
+* `bs-ophalen-brongegevens` ← `bijzondere-bijstand-bsb-ophalen-brongegevens-aanvrager` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
+* `bs-ophalen-brongegevens` ← `bijzondere-bijstand-bsb-ophalen-brongegevens-partner` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-ophalen-brongegevens` ← `bsb-ophalen-brongegevens-aanvrager` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-ophalen-brongegevens` ← `bsb-ophalen-brongegevens-aanvrager` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
 * `bs-ophalen-brongegevens` ← `bsb-ophalen-brongegevens-partner` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
@@ -45,6 +47,7 @@ Gegenereerd uit het BPMN-model. Open de afbeelding apart om in te zoomen.
 | Systeemstap | Registreren foutmelding SVB |
 | Aanroep | Ophalen duo opleiding brongegevens → `generic-suwinet-ophalen-duo-opleiding-brongegevens` |
 | Systeemstap | Registreren foutmelding DUO opleidingen |
+| Keuze | Ophalen bijstandsregelingen? |
 | Aanroep | Ophalen DUO studiefinanciering brongegevens → `generic-suwinet-ophalen-duo-studiefinanciering-info` |
 | Systeemstap | Registreren foutmelding DUO studiefinanciering |
 | Aanroep | Ophalen bijstandsregelingen brongegevens → `generic-suwinet-ophalen-bijstandsregelingen` |

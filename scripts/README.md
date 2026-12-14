@@ -81,6 +81,12 @@ Per bouwblok worden gelezen:
   Daarbij wordt het proces-id uit het model gebruikt, niet de mapnaam — die
   twee lopen niet altijd gelijk.
 
+Heeft een bouwblok of case meerdere versiemappen (`1-0-0`, `1-1-0`), dan
+wordt **alleen de hoogste versie** gelezen. Dat geldt ook voor de
+aanroepketens: een oudere versie van een case telt niet mee. De pagina
+beschrijft dus wat op `develop` de nieuwste configuratie is, niet wat er
+voor lopende zaken op een oudere versie nog actief kan zijn.
+
 Voor de zaakprocessen toont de pagina een leesbare naam in plaats van het
 technische id. Die namen staan in `PROCES_NAMEN` boven in het script; vul
 die tabel aan als er een zaakproces bij komt, anders valt de pagina terug
@@ -109,6 +115,10 @@ De modellen worden met **bpmn-js** in een headless browser getekend en als
 SVG weggeschreven — schaalbaar, doorzoekbaar en klein. Er wordt een witte
 achtergrond onder gezet, anders is het zwarte lijnwerk onleesbaar in het
 donkere thema van GitBook.
+
+Ook hier wordt per bouwblok alleen de hoogste versie getekend. De
+willekeurige `marker`-id's die bpmn-js aanmaakt worden vervangen door
+volgnummers, zodat een SVG alleen verandert als het model verandert.
 
 Draai dit vóór `generate-business-services.py`: die zoekt per bouwblok of
 er een SVG klaarstaat en bedt hem dan in. Ontbreekt het diagram, dan slaat

@@ -15,12 +15,14 @@ Dit bouwblok benoemt geen invoer- en uitvoervariabelen in het procesmodel.
 | | |
 | --- | --- |
 | **Direct aangeroepen door** | `bs-211-vaststelling-persoon` |
-| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, IOAW aanvraag |
+| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, Bijzondere bijstand aanvraag, IOAW aanvraag |
 
 De volledige keten, met de technische procesnamen:
 
 * `bs-211-ophalen-brp-persoonsgegevens-tbv-vaststellen-persoon` ← `bs-211-vaststelling-persoon` ← `basisafhandelproces-bsb-211-vaststelling-persoon-aanvrager` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
 * `bs-211-ophalen-brp-persoonsgegevens-tbv-vaststellen-persoon` ← `bs-211-vaststelling-persoon` ← `basisafhandelproces-bsb-211-vaststelling-persoon-partner` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-211-ophalen-brp-persoonsgegevens-tbv-vaststellen-persoon` ← `bs-211-vaststelling-persoon` ← `bijzondere-bijstand-bsb-211-vaststelling-persoon-aanvrager` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
+* `bs-211-ophalen-brp-persoonsgegevens-tbv-vaststellen-persoon` ← `bs-211-vaststelling-persoon` ← `bijzondere-bijstand-bsb-211-vaststelling-persoon-partner` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-211-ophalen-brp-persoonsgegevens-tbv-vaststellen-persoon` ← `bs-211-vaststelling-persoon` ← `bsb-211-vaststelling-persoon-aanvrager` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-211-ophalen-brp-persoonsgegevens-tbv-vaststellen-persoon` ← `bs-211-vaststelling-persoon` ← `bsb-211-vaststelling-persoon-aanvrager` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
 * `bs-211-ophalen-brp-persoonsgegevens-tbv-vaststellen-persoon` ← `bs-211-vaststelling-persoon` ← `bsb-211-vaststelling-persoon-partner` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`

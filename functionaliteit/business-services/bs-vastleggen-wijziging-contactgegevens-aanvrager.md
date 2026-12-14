@@ -14,12 +14,13 @@ Dit bouwblok benoemt geen invoer- en uitvoervariabelen in het procesmodel.
 
 | | |
 | --- | --- |
-| **Direct aangeroepen door** | `bsb-vastleggen-wijziging-contactgegevens-aanvrager` |
-| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, IOAW aanvraag |
+| **Direct aangeroepen door** | `basisafhandelproces-bsb-vastleggen-wijziging-contactgegevens-aanvrager`, `bsb-vastleggen-wijziging-contactgegevens-aanvrager` |
+| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, Bijzondere bijstand aanvraag, IOAW aanvraag |
 
 De volledige keten, met de technische procesnamen:
 
-* `bs-vastleggen-wijziging-contactgegevens-aanvrager` ← `bsb-vastleggen-wijziging-contactgegevens-aanvrager` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-vastleggen-wijziging-contactgegevens-aanvrager` ← `basisafhandelproces-bsb-vastleggen-wijziging-contactgegevens-aanvrager` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-vastleggen-wijziging-contactgegevens-aanvrager` ← `bsb-vastleggen-wijziging-contactgegevens-aanvrager` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-vastleggen-wijziging-contactgegevens-aanvrager` ← `bsb-vastleggen-wijziging-contactgegevens-aanvrager` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-vastleggen-wijziging-contactgegevens-aanvrager` ← `bsb-vastleggen-wijziging-contactgegevens-aanvrager` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
 
