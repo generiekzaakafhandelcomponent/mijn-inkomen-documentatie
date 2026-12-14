@@ -14,12 +14,13 @@ Dit bouwblok benoemt geen invoer- en uitvoervariabelen in het procesmodel.
 
 | | |
 | --- | --- |
-| **Direct aangeroepen door** | `bsb-verwerken-intrekking` |
-| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, IOAW aanvraag |
+| **Direct aangeroepen door** | `basisafhandelproces-bsb-verwerken-intrekking`, `bsb-verwerken-intrekking` |
+| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, Bijzondere bijstand aanvraag, IOAW aanvraag |
 
 De volledige keten, met de technische procesnamen:
 
-* `bs-verwerken-intrekking` ← `bsb-verwerken-intrekking` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-verwerken-intrekking` ← `basisafhandelproces-bsb-verwerken-intrekking` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-verwerken-intrekking` ← `bsb-verwerken-intrekking` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-verwerken-intrekking` ← `bsb-verwerken-intrekking` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-verwerken-intrekking` ← `bsb-verwerken-intrekking` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
 

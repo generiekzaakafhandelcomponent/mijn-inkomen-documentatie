@@ -14,12 +14,13 @@ Dit bouwblok benoemt geen invoer- en uitvoervariabelen in het procesmodel.
 
 | | |
 | --- | --- |
-| **Direct aangeroepen door** | `bsb-behandeling-aanvraag-opnieuw-starten` |
-| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, IOAW aanvraag |
+| **Direct aangeroepen door** | `basisafhandelproces-bsb-behandeling-aanvraag-opnieuw-starten`, `bsb-behandeling-aanvraag-opnieuw-starten` |
+| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, Bijzondere bijstand aanvraag, IOAW aanvraag |
 
 De volledige keten, met de technische procesnamen:
 
-* `bs-behandeling-aanvraag-opnieuw-starten` ← `bsb-behandeling-aanvraag-opnieuw-starten` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-behandeling-aanvraag-opnieuw-starten` ← `basisafhandelproces-bsb-behandeling-aanvraag-opnieuw-starten` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-behandeling-aanvraag-opnieuw-starten` ← `bsb-behandeling-aanvraag-opnieuw-starten` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-behandeling-aanvraag-opnieuw-starten` ← `bsb-behandeling-aanvraag-opnieuw-starten` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-behandeling-aanvraag-opnieuw-starten` ← `bsb-behandeling-aanvraag-opnieuw-starten` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
 

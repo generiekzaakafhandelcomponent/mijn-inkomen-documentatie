@@ -14,12 +14,13 @@ Dit bouwblok benoemt geen invoer- en uitvoervariabelen in het procesmodel.
 
 | | |
 | --- | --- |
-| **Direct aangeroepen door** | `bsb-verwerken-buiten-behandeling-stelling` |
-| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, IOAW aanvraag |
+| **Direct aangeroepen door** | `basisafhandelproces-bsb-verwerken-buiten-behandeling-stelling`, `bsb-verwerken-buiten-behandeling-stelling` |
+| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, Bijzondere bijstand aanvraag, IOAW aanvraag |
 
 De volledige keten, met de technische procesnamen:
 
-* `bs-verwerken-buiten-behandeling-stelling` ← `bsb-verwerken-buiten-behandeling-stelling` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-verwerken-buiten-behandeling-stelling` ← `basisafhandelproces-bsb-verwerken-buiten-behandeling-stelling` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-verwerken-buiten-behandeling-stelling` ← `bsb-verwerken-buiten-behandeling-stelling` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-verwerken-buiten-behandeling-stelling` ← `bsb-verwerken-buiten-behandeling-stelling` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-verwerken-buiten-behandeling-stelling` ← `bsb-verwerken-buiten-behandeling-stelling` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
 

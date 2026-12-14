@@ -32,15 +32,17 @@ Bouwblok `bs-217-vaststelling-verblijfadres`.
 
 | | |
 | --- | --- |
-| **Direct aangeroepen door** | `bsb-217-vaststelling-verblijfadres-aanvrager`, `bsb-217-vaststelling-verblijfadres-partner` |
-| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, IOAW aanvraag |
+| **Direct aangeroepen door** | `basisafhandelproces-bsb-217-vaststelling-verblijfadres-aanvrager`, `basisafhandelproces-bsb-217-vaststelling-verblijfadres-partner`, `bsb-217-vaststelling-verblijfadres-aanvrager`, `bsb-217-vaststelling-verblijfadres-partner` |
+| **Binnen zaakproces** | Algemene bijstand aanvraag, Basisafhandelproces, Bijzondere bijstand aanvraag, IOAW aanvraag |
 
 De volledige keten, met de technische procesnamen:
 
-* `bs-217-vaststelling-verblijfadres` ← `bsb-217-vaststelling-verblijfadres-aanvrager` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-217-vaststelling-verblijfadres` ← `basisafhandelproces-bsb-217-vaststelling-verblijfadres-aanvrager` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-217-vaststelling-verblijfadres` ← `basisafhandelproces-bsb-217-vaststelling-verblijfadres-partner` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-217-vaststelling-verblijfadres` ← `bsb-217-vaststelling-verblijfadres-aanvrager` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-217-vaststelling-verblijfadres` ← `bsb-217-vaststelling-verblijfadres-aanvrager` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-217-vaststelling-verblijfadres` ← `bsb-217-vaststelling-verblijfadres-aanvrager` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
-* `bs-217-vaststelling-verblijfadres` ← `bsb-217-vaststelling-verblijfadres-partner` ← `basisafhandelproces-uitvoeren-business-services` ← `basisafhandelproces-behandelen-zaak` ← `basisafhandelproces-afhandelen-aanvraag`
+* `bs-217-vaststelling-verblijfadres` ← `bsb-217-vaststelling-verblijfadres-partner` ← `bijzondere-bijstand-uitvoeren-business-services` ← `bijzondere-bijstand-behandelen-zaak` ← `bijzondere-bijstand-afhandelen-aanvraag`
 * `bs-217-vaststelling-verblijfadres` ← `bsb-217-vaststelling-verblijfadres-partner` ← `uitvoeren-business-services` ← `ab-afhandelen-aanvraag-dcm`
 * `bs-217-vaststelling-verblijfadres` ← `bsb-217-vaststelling-verblijfadres-partner` ← `uitvoeren-business-services` ← `ioaw-afhandelen-aanvraag-dcm`
 
