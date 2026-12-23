@@ -24,9 +24,3 @@ Mijn Inkomen is stapsgewijs opgebouwd. Elke release voegde functionaliteit toe o
 | Huron, Inari | Gereconstrueerd uit de commits in `mijn-inkomen-gzac-backend`. |
 | Junin | Aangeleverde releasenotes van het team. |
 | Kivu | Samengesteld uit de commits, aangevuld met toelichting van het team. |
-
-{% hint style="warning" %}
-**Huron en Inari zijn achteraf samengesteld uit de code.** Ze beschrijven wat er technisch is veranderd, niet wat het team als functionele mijlpaal had opgeschreven. Voor een formele verantwoording zijn ze geen vervanging van de releasenotes van het team zelf.
-
-Releases vóór Huron vallen buiten deze reeks. De repository-historie van Mijn Inkomen begint op 13 april 2026; alles daarvóór is de geschiedenis van het GZAC-sjabloon waarop de applicatie is gebouwd.
-{% endhint %}
