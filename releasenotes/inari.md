@@ -1,25 +1,25 @@
 ---
 description: >-
-  De overstap naar GZAC v13, met een herzien informatieverzoek- en briefproces
-  en het opruimen van verouderde configuratie.
+  Een herzien informatieverzoek- en briefproces, het opruimen van verouderde
+  configuratie en de voorbereiding op Valtimo 13.
 ---
 
 # Release Inari
 
-Inari is vooral een **platformrelease**: Mijn Inkomen ging over van GZAC v12 naar v13. Daarnaast is het proces rond brieven en informatieverzoeken herzien en is een flinke hoeveelheid verouderde configuratie opgeruimd.
+In Inari is het proces rond brieven en informatieverzoeken herzien en is een flinke hoeveelheid verouderde configuratie opgeruimd. Daarnaast is de overstap naar Valtimo 13 voorbereid; die overstap zelf is release [Kivu](kivu.md).
 
 {% hint style="warning" %}
 Deze notitie is achteraf samengesteld uit de commits van september en oktober 2026. Zie [Overzicht](overzicht.md#hoe-deze-notities-tot-stand-kwamen).
 {% endhint %}
 
-## Overstap naar v13
+## Voorbereiding op Valtimo 13
 
-De applicatie is in stappen meegegaan met de Inari-releases van het platform: eerst Inari-2, daarna versie 2.17, en ten slotte de volledige overstap naar V13.
+Naast de lijn op Valtimo 12 is in deze periode een v13-versie van Mijn Inkomen opgebouwd. Die is in stappen meegegaan met de Inari-releases van het platform: eerst Inari-2, daarna versie 2.17.
 
-Dat is de grootste wijziging van deze release. De configuratie-indeling veranderde mee: alles wat bij één business service hoort kwam samen in bouwblokken, en de procesengine ging van Camunda naar Operaton. Zie [Configuratie](../beheer/configuratie.md).
+De v13-versie is pas met [Kivu](kivu.md) in gebruik genomen. Zie daar voor wat de overstap voor de configuratie betekent.
 
 {% hint style="info" %}
-Bij een platformupgrade van deze omvang raken eigen wijzigingen soms overschreven. Dat gebeurde hier met de Socrates-koppeling: die is na de 2.17-update hersteld.
+Bij het bijwerken naar een nieuwe platformrelease raken eigen wijzigingen soms overschreven. Dat gebeurde hier met de Socrates-koppeling: die is na de 2.17-update hersteld.
 {% endhint %}
 
 ## Brieven en betrokkenen informeren
@@ -32,7 +32,7 @@ De informatieverzoekstroom is opgeschoond. Verouderde globale formulieren zijn v
 
 ## Socrates
 
-Naast het herstel van de koppeling na de platformupgrade is de mogelijkheid toegevoegd om het **opvoeren van de dienst over te slaan**. Dat geeft een uitweg wanneer de uitkeringsadministratie niet bereikbaar is, zodat de behandeling niet volledig vastloopt.
+Naast het herstel van de koppeling na de 2.17-update is de mogelijkheid toegevoegd om het **opvoeren van de dienst over te slaan**. Dat geeft een uitweg wanneer de uitkeringsadministratie niet bereikbaar is, zodat de behandeling niet volledig vastloopt.
 
 Zie [Werken met een dossier](../handleiding/werken-met-een-dossier.md) voor hoe dat er voor de behandelaar uitziet.
 

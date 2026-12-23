@@ -76,6 +76,7 @@
 ## Releasenotes
 
 * [Overzicht](releasenotes/overzicht.md)
+  * [Kivu](releasenotes/kivu.md)
   * [Junin](releasenotes/junin.md)
   * [Inari](releasenotes/inari.md)
   * [Huron](releasenotes/huron.md)

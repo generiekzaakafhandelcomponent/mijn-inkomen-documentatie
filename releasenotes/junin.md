@@ -9,7 +9,7 @@ description: >-
 De belangrijkste onderdelen van deze release zijn de introductie van de functionaliteit **Informatieverzoek** en de **eerste versie van de Printstraat**. Daarnaast bevat deze release verbeteringen in de SmartDocuments-integratie, diverse optimalisaties van de gebruikersinterface en een upgrade van het onderliggende Valtimo-platform naar versie 12.47.0.
 
 {% hint style="info" %}
-Dit is de **huidige release**. Zie [Overzicht](overzicht.md) voor alle releases op een rij. Zie [Informatieverzoeken](../functionaliteit/informatieverzoek.md) voor de volledige functionele beschrijving van de nieuwe functionaliteit.
+Zie [Overzicht](overzicht.md) voor alle releases op een rij. Zie [Informatieverzoeken](../functionaliteit/informatieverzoek.md) voor de volledige functionele beschrijving van de nieuwe functionaliteit.
 {% endhint %}
 
 ## In het kort
