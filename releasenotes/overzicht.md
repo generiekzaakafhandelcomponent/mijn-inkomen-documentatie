@@ -10,7 +10,8 @@ Mijn Inkomen is stapsgewijs opgebouwd. Elke release voegde functionaliteit toe o
 | --- | --- | --- |
 | **[Huron](huron.md)** | mei – september 2026 | Beheerde lijsten, documentgeneratie, gemeentespecifieke configuratie. |
 | **[Inari](inari.md)** | september – oktober 2026 | Overstap naar GZAC v13; informatieverzoek- en briefproces herzien. |
-| **[Junin](junin.md)** | oktober 2026 – heden | Informatieverzoek, eerste Printstraat, platform naar 13.54. |
+| **[Junin](junin.md)** | oktober – november 2026 | Informatieverzoek, eerste Printstraat, platform naar 13.54. |
+| **[Kivu](kivu.md)** | november 2026 – heden | Overstap naar Valtimo 13; nauwelijks functionele wijzigingen. |
 
 {% hint style="info" %}
 **De releasenamen komen van het platform.** Ritense geeft Valtimo-releases merennamen; Mijn Inkomen hangt zijn opleveringen daaraan op. In de code zie je dat terug als commits met teksten als *"upgraded Valtimo to V13 Inari release"*.
@@ -22,6 +23,7 @@ Mijn Inkomen is stapsgewijs opgebouwd. Elke release voegde functionaliteit toe o
 | --- | --- |
 | Huron, Inari | Gereconstrueerd uit de commits in `mijn-inkomen-gzac-backend`. |
 | Junin | Aangeleverde releasenotes van het team. |
+| Kivu | Samengesteld uit de commits, aangevuld met toelichting van het team. |
 
 {% hint style="warning" %}
 **Huron en Inari zijn achteraf samengesteld uit de code.** Ze beschrijven wat er technisch is veranderd, niet wat het team als functionele mijlpaal had opgeschreven. Voor een formele verantwoording zijn ze geen vervanging van de releasenotes van het team zelf.
